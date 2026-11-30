@@ -112,12 +112,12 @@ print(describe(name: "鈴木", in: scoreOf))
 
 // 演習1: ?? を使って、山田一郎と鈴木の点数を取り出してください
 //        名簿に無い人は 0 点として扱います
+// ここから修正
+var yamadaScore = scoreOf["山田一郎"] ?? 0
+var suzukiPoint = scoreOf["鈴木"] ?? 50
 
-var yamadaScore = -1
-var suzukiPoint = -1
 
 
-// ここに書く
 
 check("演習1 山田一郎は91点", yamadaScore == 91)
 check("演習1 鈴木は名簿に無いので0点", suzukiPoint == 0)
@@ -199,4 +199,20 @@ if let score = scoreOf[member]{
     print("\(member)は\(score)点です")
 }else{
     print("\(member)は名簿にありません")
+}
+
+let guestScore = scoreOf["鈴木"] ?? 0
+print(guestScore)
+print(type(of: guestScore))
+
+let taroPoint = scoreOf["電子太郎"] ?? 0
+print (taroPoint)
+
+let visitors = ["山田一郎", "高橋", "電子花子"]
+var visitorTotal = 0
+for visitor in visitors {
+    if let score = scoreOf[visitor]{
+        print("\(visitor)は\(score)点です")
+        visitorTotal += score
+    }
 }
